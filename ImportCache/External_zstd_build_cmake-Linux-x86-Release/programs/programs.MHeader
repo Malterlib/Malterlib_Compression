@@ -6,19 +6,18 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 		!!Compile.Type "C"
 		SearchPath += [
 			`@('..'->MakeAbsolute())/programs`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_zstd_build_cmake`->MakeAbsolute(),
+			`@(CMakeIntermediateDirectory)/External_zstd_build_cmake/programs`->MakeAbsolute(),
 			`@('../../../../../External/zstd/build/cmake'->MakeAbsolute())/programs`->MakeAbsolute(),
 			`@('../../../../..'->MakeAbsolute())/External/zstd/programs`->MakeAbsolute(),
 			`@('../../../../..'->MakeAbsolute())/External/zstd/lib`->MakeAbsolute(),
 			`@('../../../../..'->MakeAbsolute())/External/zstd/lib/common`->MakeAbsolute(),
 			`@('../../../../..'->MakeAbsolute())/External/zstd/lib/compress`->MakeAbsolute(),
-			`@('../../../../..'->MakeAbsolute())/External/zstd/lib/dictBuilder`->MakeAbsolute(),
-			`@('../../../../..'->MakeAbsolute())/External/zstd/programs/legacy`->MakeAbsolute(),
-			`@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy`->MakeAbsolute()
+			`@('../../../../..'->MakeAbsolute())/External/zstd/lib/dictBuilder`->MakeAbsolute()
 		]
 		PreprocessorDefines += [
+			"NDEBUG",
 			"XXH_NAMESPACE=ZSTD_",
-			"ZSTD_LEGACY_SUPPORT=5",
+			"ZSTD_LEGACY_SUPPORT=0",
 			"ZSTD_MULTITHREAD"
 		]
 	}
@@ -30,8 +29,9 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 	}
 	Target.Type "ConsoleExecutable"
 	Target.BaseName "programs_zstd"
+	Target.FileExtension ""
 	Target.BaseFileName "zstd"
-	%Group "Source"
+	%Group "External"
 	{
 		%Group "programs"
 		{
@@ -82,6 +82,9 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 		}
 	}
 	%Dependency "Lib_libzstd_libzstd_static"
+	{
+		Dependency.CompileAfterGenerated true
+	}
 }
 %Target "Tool_programs_zstdcat"
 {
@@ -116,7 +119,7 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 								Custom_WorkingDirectory `@('..'->MakeAbsolute())/programs`->MakeAbsolute()
 								Custom_Outputs []
 								Custom_Inputs [
-									`@('..'->MakeAbsolute())/programs/zstd`->MakeAbsolute()
+									&MalterlibFinalModuleDestination->GetProperty(&Dependency.TargetPropertyPath->GetProperty("Dependency:Com_programs_zstd"))->MakeAbsolute()
 								]
 							}
 						}
@@ -128,6 +131,7 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 	%Dependency "Com_programs_zstd"
 	{
 		Dependency.Link false
+		Dependency.Stage "Compile"
 	}
 }
 %Target "Tool_programs_unzstd"
@@ -163,7 +167,7 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 								Custom_WorkingDirectory `@('..'->MakeAbsolute())/programs`->MakeAbsolute()
 								Custom_Outputs []
 								Custom_Inputs [
-									`@('..'->MakeAbsolute())/programs/zstd`->MakeAbsolute()
+									&MalterlibFinalModuleDestination->GetProperty(&Dependency.TargetPropertyPath->GetProperty("Dependency:Com_programs_zstd"))->MakeAbsolute()
 								]
 							}
 						}
@@ -175,6 +179,7 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 	%Dependency "Com_programs_zstd"
 	{
 		Dependency.Link false
+		Dependency.Stage "Compile"
 	}
 }
 %Target "Tool_programs_zstd.1"
@@ -204,7 +209,7 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 							Compile
 							{
 								Type "Custom"
-								Custom_CommandLine `MToolCMake -E copy @(`@('../../../../../External/zstd/build/cmake'->MakeAbsolute())/../../programs/zstd.1`->MakeAbsolute()->EscapeHost()) .`
+								Custom_CommandLine `MToolCMake -E copy @(`@('../../../../..'->MakeAbsolute())/External/zstd/programs/zstd.1`->MakeAbsolute()->EscapeHost()) .`
 								AllowNonExisting true
 								Disabled false
 								Custom_WorkingDirectory `@('..'->MakeAbsolute())/programs`->MakeAbsolute()
@@ -245,7 +250,7 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 							Compile
 							{
 								Type "Custom"
-								Custom_CommandLine `MToolCMake -E copy @(`@('../../../../../External/zstd/build/cmake'->MakeAbsolute())/../../programs/zstdgrep.1`->MakeAbsolute()->EscapeHost()) .`
+								Custom_CommandLine `MToolCMake -E copy @(`@('../../../../..'->MakeAbsolute())/External/zstd/programs/zstdgrep.1`->MakeAbsolute()->EscapeHost()) .`
 								AllowNonExisting true
 								Disabled false
 								Custom_WorkingDirectory `@('..'->MakeAbsolute())/programs`->MakeAbsolute()
@@ -286,7 +291,7 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 							Compile
 							{
 								Type "Custom"
-								Custom_CommandLine `MToolCMake -E copy @(`@('../../../../../External/zstd/build/cmake'->MakeAbsolute())/../../programs/zstdless.1`->MakeAbsolute()->EscapeHost()) .`
+								Custom_CommandLine `MToolCMake -E copy @(`@('../../../../..'->MakeAbsolute())/External/zstd/programs/zstdless.1`->MakeAbsolute()->EscapeHost()) .`
 								AllowNonExisting true
 								Disabled false
 								Custom_WorkingDirectory `@('..'->MakeAbsolute())/programs`->MakeAbsolute()
@@ -343,6 +348,7 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 	%Dependency "Tool_programs_zstd.1"
 	{
 		Dependency.Link false
+		Dependency.Stage "Compile"
 	}
 }
 %Target "Tool_programs_unzstd.1"
@@ -388,6 +394,7 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 	%Dependency "Tool_programs_zstd.1"
 	{
 		Dependency.Link false
+		Dependency.Stage "Compile"
 	}
 }
 %Target "Com_programs_zstd-frugal"
@@ -397,19 +404,19 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 		!!Compile.Type "C"
 		SearchPath += [
 			`@('..'->MakeAbsolute())/programs`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_zstd_build_cmake`->MakeAbsolute(),
+			`@(CMakeIntermediateDirectory)/External_zstd_build_cmake/programs`->MakeAbsolute(),
 			`@('../../../../../External/zstd/build/cmake'->MakeAbsolute())/programs`->MakeAbsolute(),
 			`@('../../../../..'->MakeAbsolute())/External/zstd/programs`->MakeAbsolute(),
 			`@('../../../../..'->MakeAbsolute())/External/zstd/lib`->MakeAbsolute(),
 			`@('../../../../..'->MakeAbsolute())/External/zstd/lib/common`->MakeAbsolute(),
 			`@('../../../../..'->MakeAbsolute())/External/zstd/lib/compress`->MakeAbsolute(),
-			`@('../../../../..'->MakeAbsolute())/External/zstd/lib/dictBuilder`->MakeAbsolute(),
-			`@('../../../../..'->MakeAbsolute())/External/zstd/programs/legacy`->MakeAbsolute(),
-			`@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy`->MakeAbsolute()
+			`@('../../../../..'->MakeAbsolute())/External/zstd/lib/dictBuilder`->MakeAbsolute()
 		]
 		PreprocessorDefines += [
+			"NDEBUG",
 			"XXH_NAMESPACE=ZSTD_",
-			"ZSTD_LEGACY_SUPPORT=5",
+			"ZSTD_LEGACY_SUPPORT=0",
+			"ZSTD_MULTITHREAD",
 			"ZSTD_NOBENCH",
 			"ZSTD_NODICT",
 			"ZSTD_NOTRACE"
@@ -423,8 +430,9 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 	}
 	Target.Type "ConsoleExecutable"
 	Target.BaseName "programs_zstd-frugal"
+	Target.FileExtension ""
 	Target.BaseFileName "zstd-frugal"
-	%Group "Source"
+	%Group "External"
 	{
 		%Group "programs"
 		{
@@ -451,6 +459,9 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 		}
 	}
 	%Dependency "Lib_libzstd_libzstd_static"
+	{
+		Dependency.CompileAfterGenerated true
+	}
 }
 %Target "Tool_programs_zstdmt"
 {
@@ -485,7 +496,7 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 								Custom_WorkingDirectory `@('..'->MakeAbsolute())/programs`->MakeAbsolute()
 								Custom_Outputs []
 								Custom_Inputs [
-									`@('..'->MakeAbsolute())/programs/zstd`->MakeAbsolute()
+									&MalterlibFinalModuleDestination->GetProperty(&Dependency.TargetPropertyPath->GetProperty("Dependency:Com_programs_zstd"))->MakeAbsolute()
 								]
 							}
 						}
@@ -497,5 +508,6 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 	%Dependency "Com_programs_zstd"
 	{
 		Dependency.Link false
+		Dependency.Stage "Compile"
 	}
 }

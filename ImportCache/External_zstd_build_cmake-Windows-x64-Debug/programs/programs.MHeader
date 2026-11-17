@@ -6,20 +6,21 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 		!!Compile.Type "C"
 		SearchPath += [
 			`@('..'->MakeAbsolute())/programs`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_zstd_build_cmake`->MakeAbsolute(),
+			`@(CMakeIntermediateDirectory)/External_zstd_build_cmake/programs`->MakeAbsolute(),
 			`@('../../../../../External/zstd/build/cmake'->MakeAbsolute())/programs`->MakeAbsolute(),
 			`@('../../../../..'->MakeAbsolute())/External/zstd/programs`->MakeAbsolute(),
 			`@('../../../../..'->MakeAbsolute())/External/zstd/lib`->MakeAbsolute(),
 			`@('../../../../..'->MakeAbsolute())/External/zstd/lib/common`->MakeAbsolute(),
 			`@('../../../../..'->MakeAbsolute())/External/zstd/lib/compress`->MakeAbsolute(),
-			`@('../../../../..'->MakeAbsolute())/External/zstd/lib/dictBuilder`->MakeAbsolute(),
-			`@('../../../../..'->MakeAbsolute())/External/zstd/programs/legacy`->MakeAbsolute(),
-			`@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy`->MakeAbsolute()
+			`@('../../../../..'->MakeAbsolute())/External/zstd/lib/dictBuilder`->MakeAbsolute()
 		]
 		PreprocessorDefines += [
+			"DEBUGLEVEL=1",
+			"WIN32",
 			"XXH_NAMESPACE=ZSTD_",
-			"ZSTD_LEGACY_SUPPORT=5",
-			"ZSTD_MULTITHREAD"
+			"ZSTD_LEGACY_SUPPORT=0",
+			"ZSTD_MULTITHREAD",
+			"_WINDOWS"
 		]
 	}
 	Property.MalterlibTargetNameType "Normal"
@@ -30,8 +31,9 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 	}
 	Target.Type "ConsoleExecutable"
 	Target.BaseName "programs_zstd"
+	Target.FileExtension ".exe"
 	Target.BaseFileName "zstd"
-	%Group "C:/"
+	%Group "External"
 	{
 		%Group "programs"
 		{
@@ -82,4 +84,7 @@ Property.CMakeOutputPath_programs: string = `@('..'->MakeAbsolute())`->MakeAbsol
 		}
 	}
 	%Dependency "Lib_libzstd_libzstd_static"
+	{
+		Dependency.CompileAfterGenerated true
+	}
 }

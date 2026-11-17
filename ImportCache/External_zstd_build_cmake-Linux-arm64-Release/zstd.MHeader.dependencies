@@ -2,6 +2,11 @@
 ../../../../External/zstd/build/cmake/CMakeModules/AddZstdCompilationFlags.cmake
 ../../../../External/zstd/build/cmake/CMakeModules/GetZstdLibraryVersion.cmake
 ../../../../External/zstd/build/cmake/CMakeModules/JoinPaths.cmake
+../../../../External/zstd/build/cmake/CMakeModules/ZstdBuild.cmake
+../../../../External/zstd/build/cmake/CMakeModules/ZstdDependencies.cmake
+../../../../External/zstd/build/cmake/CMakeModules/ZstdOptions.cmake
+../../../../External/zstd/build/cmake/CMakeModules/ZstdPackage.cmake
+../../../../External/zstd/build/cmake/CMakeModules/ZstdVersion.cmake
 ../../../../External/zstd/build/cmake/lib/CMakeLists.txt
 ../../../../External/zstd/build/cmake/lib/cmake_uninstall.cmake.in
 ../../../../External/zstd/build/cmake/programs/CMakeLists.txt

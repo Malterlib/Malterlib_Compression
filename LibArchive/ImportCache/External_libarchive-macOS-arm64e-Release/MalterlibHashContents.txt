@@ -11,7 +11,8 @@ Import.CMake_CacheExcludePatterns: [
 	*/CMakeCache.txt,
 	*/MalterlibFullRebuildVersion,
 	*/.NoDartCoverage,
-	*/compile_commands.json
+	*/compile_commands.json,
+	*/.ninja_build_lock*
 ]
 
 Import.CMake_CacheReplaceContents: [
@@ -28,6 +29,34 @@ Import.CMake_CacheReplaceContents: [
 		"FilePatterns": [],
 		"Find": ,
 		"Replace": "MToolCMake"
+	},
+	{
+		"ApplyToPaths": false,
+		"ExcludeFilePatterns": [],
+		"FilePatterns": [],
+		"Find": ,
+		"Replace": "MToolCMake"
+	},
+	{
+		"ApplyToPaths": false,
+		"ExcludeFilePatterns": [],
+		"FilePatterns": [],
+		"Find": ,
+		"Replace": "MToolCTest"
+	},
+	{
+		"ApplyToPaths": false,
+		"ExcludeFilePatterns": [],
+		"FilePatterns": [],
+		"Find": ,
+		"Replace": "MToolCTest"
+	},
+	{
+		"ApplyToPaths": false,
+		"ExcludeFilePatterns": [],
+		"FilePatterns": [],
+		"Find": ,
+		"Replace": "MToolCTest"
 	},
 	{
 		"ApplyToPaths": false,
@@ -118,6 +147,7 @@ Import.CMake_Variables: [
 	OPENSSL_FOUND=TRUE,
 	OpenSSL_FOUND=TRUE,
 	DISABLE_OPENSSL_WINDOWS=TRUE,
+	OPENSSL_PROVIDED=TRUE,
 	ENABLE_TAR=1,
 	ENABLE_TAR_SHARED=0,
 	ENABLE_CPIO=0,
@@ -155,3 +185,8 @@ Import.CMake_IncludeInHash: [
 ]
 
 Import.CMake_IntermediateName: External_libarchive
+Import.CMake_CacheIncludePatterns: [
+	*/CMakeFiles/*.rule,
+	*.app/Contents/Info.plist
+]
+
