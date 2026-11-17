@@ -6,12 +6,14 @@ Property.CMakeOutputPath_libzstd: string = `@('..'->MakeAbsolute())`->MakeAbsolu
 		!!Compile.Type "C"
 		SearchPath += [
 			`@('..'->MakeAbsolute())/lib`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_zstd_build_cmake`->MakeAbsolute(),
+			`@(CMakeIntermediateDirectory)/External_zstd_build_cmake/lib`->MakeAbsolute(),
 			`@('../../../../../External/zstd/build/cmake'->MakeAbsolute())/lib`->MakeAbsolute()
 		]
 		PreprocessorDefines += [
+			"NDEBUG",
 			"XXH_NAMESPACE=ZSTD_",
-			"ZSTD_LEGACY_SUPPORT=5",
+			"ZSTD_DISABLE_ASM",
+			"ZSTD_LEGACY_SUPPORT=0",
 			"ZSTD_MULTITHREAD"
 		]
 	}
@@ -23,8 +25,9 @@ Property.CMakeOutputPath_libzstd: string = `@('..'->MakeAbsolute())`->MakeAbsolu
 	}
 	Target.Type "StaticLibrary"
 	Target.BaseName "libzstd_libzstd_static"
-	Target.BaseFileName "libzstd_static"
-	%Group "opt"
+	Target.FileExtension ".a"
+	Target.BaseFileName "libzstd"
+	%Group "External"
 	{
 		%Group "lib"
 		{
@@ -71,6 +74,10 @@ Property.CMakeOutputPath_libzstd: string = `@('..'->MakeAbsolute())`->MakeAbsolu
 					Compile.Disabled true
 				}
 				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/common/bitstream.h`
+				{
+					Compile.Disabled true
+				}
+				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/common/bmi2.h`
 				{
 					Compile.Disabled true
 				}
@@ -304,69 +311,6 @@ Property.CMakeOutputPath_libzstd: string = `@('..'->MakeAbsolute())`->MakeAbsolu
 					Compile.Disabled true
 				}
 				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/dictBuilder/divsufsort.h`
-				{
-					Compile.Disabled true
-				}
-			}
-			%Group "legacy"
-			{
-				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy/zstd_v01.c`
-				{
-					Compile.Type "C"
-				}
-				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy/zstd_v02.c`
-				{
-					Compile.Type "C"
-				}
-				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy/zstd_v03.c`
-				{
-					Compile.Type "C"
-				}
-				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy/zstd_v04.c`
-				{
-					Compile.Type "C"
-				}
-				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy/zstd_v05.c`
-				{
-					Compile.Type "C"
-				}
-				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy/zstd_v06.c`
-				{
-					Compile.Type "C"
-				}
-				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy/zstd_v07.c`
-				{
-					Compile.Type "C"
-				}
-				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy/zstd_legacy.h`
-				{
-					Compile.Disabled true
-				}
-				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy/zstd_v01.h`
-				{
-					Compile.Disabled true
-				}
-				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy/zstd_v02.h`
-				{
-					Compile.Disabled true
-				}
-				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy/zstd_v03.h`
-				{
-					Compile.Disabled true
-				}
-				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy/zstd_v04.h`
-				{
-					Compile.Disabled true
-				}
-				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy/zstd_v05.h`
-				{
-					Compile.Disabled true
-				}
-				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy/zstd_v06.h`
-				{
-					Compile.Disabled true
-				}
-				%File `@('../../../../..'->MakeAbsolute())/External/zstd/lib/legacy/zstd_v07.h`
 				{
 					Compile.Disabled true
 				}
