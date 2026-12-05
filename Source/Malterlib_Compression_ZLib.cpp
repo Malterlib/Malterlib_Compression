@@ -16,8 +16,8 @@ namespace NMib::NCompression
 		~CInternal();
 
 		void f_FeedBytes(NStream::CBinaryStream *_pOutStream, NStream::CFilePos &_OutBytesWritten, void const *_pMem, umint _nBytes, ECompressZlibFlush _Flush);
-		void f_ConsumeBytes(NStream::CBinaryStream *_pInStream, NStream::CFilePos _InStreamLength, void const *_pMem, umint _nBytes, ECompressZlibFlush _Flush);
-		umint f_TryConsumeBytes(NStream::CBinaryStream *_pInStream, NStream::CFilePos _InStreamLength, void const *_pMem, umint _nBytes, ECompressZlibFlush _Flush);
+		void f_ConsumeBytes(NStream::CBinaryStream *_pInStream, NStream::CFilePos _InStreamLength, void *_pMem, umint _nBytes, ECompressZlibFlush _Flush);
+		umint f_TryConsumeBytes(NStream::CBinaryStream *_pInStream, NStream::CFilePos _InStreamLength, void *_pMem, umint _nBytes, ECompressZlibFlush _Flush);
 
 		static constexpr aint mc_TempBuffer = 4 * 1024;
 
@@ -128,13 +128,13 @@ namespace NMib::NCompression
 		}
 	}
 
-	void CCompress_ZLib::CInternal::f_ConsumeBytes(NStream::CBinaryStream *_pInStream, NStream::CFilePos _InStreamLength, void const *_pMem, umint _nBytes, ECompressZlibFlush _Flush)
+	void CCompress_ZLib::CInternal::f_ConsumeBytes(NStream::CBinaryStream *_pInStream, NStream::CFilePos _InStreamLength, void *_pMem, umint _nBytes, ECompressZlibFlush _Flush)
 	{
 		if (f_TryConsumeBytes(_pInStream, _InStreamLength, _pMem, _nBytes, _Flush) != _nBytes)
 			DMibError("Ran out of compressed data");
 	}
 
-	umint CCompress_ZLib::CInternal::f_TryConsumeBytes(NStream::CBinaryStream *_pInStream, NStream::CFilePos _InStreamLength, void const *_pMem, umint _nBytes, ECompressZlibFlush _Flush)
+	umint CCompress_ZLib::CInternal::f_TryConsumeBytes(NStream::CBinaryStream *_pInStream, NStream::CFilePos _InStreamLength, void *_pMem, umint _nBytes, ECompressZlibFlush _Flush)
 	{
 		if (m_OpenMode != 2)
 		{
@@ -242,12 +242,12 @@ namespace NMib::NCompression
 		mp_pInternal->f_FeedBytes(_pOutStream, _BytesWritten, _pMem, _nBytes, _Flush);
 	}
 
-	void CCompress_ZLib::f_ConsumeBytes(NStream::CBinaryStream *_pInStream, NStream::CFilePos _StreamLength, void const *_pMem, umint _nBytes, ECompressZlibFlush _Flush)
+	void CCompress_ZLib::f_ConsumeBytes(NStream::CBinaryStream *_pInStream, NStream::CFilePos _StreamLength, void *_pMem, umint _nBytes, ECompressZlibFlush _Flush)
 	{
 		mp_pInternal->f_ConsumeBytes(_pInStream, _StreamLength, _pMem, _nBytes, _Flush);
 	}
 
-	umint CCompress_ZLib::f_TryConsumeBytes(NStream::CBinaryStream *_pInStream, NStream::CFilePos _StreamLength, void const *_pMem, umint _nBytes, ECompressZlibFlush _Flush)
+	umint CCompress_ZLib::f_TryConsumeBytes(NStream::CBinaryStream *_pInStream, NStream::CFilePos _StreamLength, void *_pMem, umint _nBytes, ECompressZlibFlush _Flush)
 	{
 		return mp_pInternal->f_TryConsumeBytes(_pInStream, _StreamLength, _pMem, _nBytes, _Flush);
 	}

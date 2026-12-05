@@ -40,8 +40,8 @@ namespace NMib::NCompression
 
 		void f_Clear();
 		void f_FeedBytes(NStream::CBinaryStream *_pOutStream, NStream::CFilePos &o_BytesWritten, void const *_pMem, umint _nBytes, ECompressZlibFlush _Flush);
-		void f_ConsumeBytes(NStream::CBinaryStream *_pInStream, NStream::CFilePos _StreamLength, void const *_pMem, umint _nBytes, ECompressZlibFlush _Flush);
-		umint f_TryConsumeBytes(NStream::CBinaryStream *_pInStream, NStream::CFilePos _StreamLength, void const *_pMem, umint _nBytes, ECompressZlibFlush _Flush);
+		void f_ConsumeBytes(NStream::CBinaryStream *_pInStream, NStream::CFilePos _StreamLength, void *_pMem, umint _nBytes, ECompressZlibFlush _Flush);
+		umint f_TryConsumeBytes(NStream::CBinaryStream *_pInStream, NStream::CFilePos _StreamLength, void *_pMem, umint _nBytes, ECompressZlibFlush _Flush);
 
 	private:
 		struct CInternal;
